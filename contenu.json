@@ -1,0 +1,175 @@
+{
+ "nom": "Voxelia",
+ "slogan": "le jeu d'aventure en blocs",
+ "pied": "Voxelia est un jeu gratuit. Ce site ne garde aucune information sur toi.",
+ "couleurs": {
+  "fond": "#14163c",
+  "titre": "#ffcf52",
+  "texte": "#dfe5ff",
+  "bouton": "#ffcf52"
+ },
+ "pages": [
+  {
+   "id": "accueil",
+   "nom": "Accueil",
+   "cache": false,
+   "blocs": [
+    {
+     "type": "entete",
+     "logo": true,
+     "titre": "",
+     "texte": "Explore, combats, construis, modifie tout.",
+     "bouton": "Télécharger",
+     "lien": "Voxelia_Lanceur.exe",
+     "version": true,
+     "decor": "jour",
+     "taille": "grande"
+    },
+    {
+     "type": "cartes",
+     "titre": "Ce qui t'attend",
+     "liste": [
+      {
+       "src": "images/chateau.jpg",
+       "alt": "Un château en pierre sur une prairie violette",
+       "titre": "Des donjons partout",
+       "texte": "Châteaux, temples, tours et cryptes, chacun avec son boss et ses coffres.",
+       "lien": ""
+      },
+      {
+       "src": "images/monde.jpg",
+       "alt": "La carte du monde avec ses îles",
+       "titre": "Un monde à choisir",
+       "texte": "Au hub, clique sur la planète et pars dans la zone que tu veux.",
+       "lien": ""
+      },
+      {
+       "src": "images/kraken.jpg",
+       "alt": "Un plongeur face au Kraken",
+       "titre": "Le Kraken",
+       "texte": "Il dort tout au fond de l'océan. Il peut t'ignorer. Ou pas.",
+       "lien": ""
+      },
+      {
+       "src": "images/pyramide.jpg",
+       "alt": "Une grande pyramide",
+       "titre": "Mine et construis",
+       "texte": "Récupère les blocs du monde et bâtis sur ton propre terrain.",
+       "lien": ""
+      },
+      {
+       "src": "images/recif.jpg",
+       "alt": "Un récif de corail coloré",
+       "titre": "Collectionne",
+       "texte": "Montures, familiers, bateaux, déguisements et poissons à pêcher.",
+       "lien": ""
+      },
+      {
+       "src": "images/mine.jpg",
+       "alt": "Un boss dans une salle éclairée de lanternes",
+       "titre": "Joue avec tes amis",
+       "texte": "Donne ton code, partez à l'aventure et créez votre club.",
+       "lien": ""
+      }
+     ]
+    },
+    {
+     "type": "nouveautes",
+     "titre": "Dernière nouveauté",
+     "nombre": 1
+    },
+    {
+     "type": "troupe"
+    }
+   ]
+  },
+  {
+   "id": "installer",
+   "nom": "Installer",
+   "cache": false,
+   "blocs": [
+    {
+     "type": "entete",
+     "logo": false,
+     "titre": "Installer le jeu",
+     "texte": "",
+     "bouton": "",
+     "lien": "",
+     "version": false,
+     "decor": "nuit",
+     "taille": "petite"
+    },
+    {
+     "type": "etapes",
+     "titre": "",
+     "liste": [
+      {
+       "titre": "Télécharge",
+       "texte": "Clique sur le bouton jaune plus bas. Tu reçois le lanceur."
+      },
+      {
+       "titre": "Ouvre-le",
+       "texte": "Lance Voxelia_Lanceur.exe et crée ton profil."
+      },
+      {
+       "titre": "Installe",
+       "texte": "Clique sur Installer. Le lanceur télécharge le jeu et met un raccourci sur ton Bureau."
+      }
+     ],
+     "texte": ""
+    },
+    {
+     "type": "bouton",
+     "texte": "Télécharger",
+     "lien": "Voxelia_Lanceur.exe",
+     "cote": "milieu"
+    },
+    {
+     "type": "questions",
+     "titre": "Questions",
+     "liste": [
+      {
+       "titre": "Est-ce que le jeu est gratuit ?",
+       "texte": "Oui, entièrement."
+      },
+      {
+       "titre": "Pourquoi Windows affiche un avertissement ?",
+       "texte": "Parce que le jeu n'est pas signé et que Windows ne le connaît pas encore. Télécharge-le seulement sur ce site. Si tu as un doute, demande à un adulte."
+      },
+      {
+       "titre": "Comment avoir les mises à jour ?",
+       "texte": "Ouvre le lanceur : il te le dit quand une nouvelle version sort, et il garde tes parties."
+      },
+      {
+       "titre": "Comment jouer avec un ami ?",
+       "texte": "Dans le jeu, ouvre **Amis** et donne-lui ton code. Vous devez avoir la même version."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nouveautes",
+   "nom": "Nouveautés",
+   "cache": false,
+   "blocs": [
+    {
+     "type": "entete",
+     "logo": false,
+     "titre": "Nouveautés",
+     "texte": "",
+     "bouton": "",
+     "lien": "",
+     "version": false,
+     "decor": "jour",
+     "taille": "petite"
+    },
+    {
+     "type": "nouveautes",
+     "titre": "",
+     "nombre": 0
+    }
+   ]
+  }
+ ]
+}
