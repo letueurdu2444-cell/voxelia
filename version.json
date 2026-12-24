@@ -1,11 +1,15 @@
 {
  "versions": [
   {
-   "version": "1.24",
-   "notes": "Ajoute d'un système de Survie",
+   "version": "1.25",
+   "notes": "Moteur de moding en version beta pour créer vos Mod",
    "fichier": "Voxelia.zip",
-   "taille": 12572318,
-   "sha256": "5a9c525b9740edde633bac4794d23b0541940fec972bd09465e9f76440cc61e2"
+   "taille": 13457048,
+   "sha256": "5e2d2d8c70bbbceb15396158df0393aa369b25c4e3cfe5925d642cc76445d813"
+  },
+  {
+   "version": "1.24",
+   "notes": "Ajoute d'un système de Survie"
   },
   {
    "version": "1.23",
