@@ -1,0 +1,27 @@
+{
+ "versions": [
+  {
+   "version": "1.22",
+   "notes": "- Voxelia a son site internet : le lanceur y cherche les mises à jour.\n- Tes amis téléchargent le jeu sur le site, et ils n'ont rien à régler.",
+   "fichier": "Voxelia.zip",
+   "taille": 12466959,
+   "sha256": "760ccbf391812aa6d65d3ab6bf5aa871b6a8f3a039237c3f8107ba81df24b2b8"
+  },
+  {
+   "version": "1.21",
+   "notes": "- L'écran-titre et le lanceur sont en pixel art, et le décor bouge."
+  },
+  {
+   "version": "1.20",
+   "notes": "- Le lanceur est arrivé : des profils avec mot de passe, et les mises à jour en un clic.\n- Chaque profil a ses parties, ses réglages et ses amis."
+  },
+  {
+   "version": "1.19",
+   "notes": "- De nouvelles textures pour les minerais, les objets et les tenues.\n- Trois déguisements : pirate, panda et dragon."
+  },
+  {
+   "version": "1.18",
+   "notes": "- Des océans très profonds, des animaux marins, et le Kraken."
+  }
+ ]
+}

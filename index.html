@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voxelia, le jeu d'aventure en blocs</title>
+<meta name="description" content="Explore, combats, construis, modifie tout. Télécharge Voxelia gratuitement pour Windows.">
+<link rel="icon" href="images/icone.ico">
+<style>
+@font-face{font-family:Jersey;src:url(images/jersey.woff2)}
+@font-face{font-family:Handjet;src:url(images/handjet.woff2)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:#14163c;color:#dfe5ff;font:24px/1.3 Handjet,system-ui,sans-serif;-webkit-font-smoothing:none}
+img,canvas{image-rendering:pixelated}
+h2{font:400 46px/1 Jersey,sans-serif;color:#ffcf52;text-shadow:0 3px 0 #0c0e2a;margin-bottom:26px}
+h3{font:400 32px/1.05 Jersey,sans-serif;color:#fff;margin-bottom:6px}
+a{color:#ffcf52}
+#scene{position:relative;height:min(100svh,900px);min-height:560px;overflow:hidden;background:#2b3a8c}
+#scene canvas{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+#avant{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:clamp(28px,6vh,70px) 20px 0;text-align:center}
+#logo{width:min(86vw,840px)}
+.sous{font-size:clamp(24px,3.4vw,36px);color:#fff;text-shadow:2px 0 #1e1644,-2px 0 #1e1644,0 2px #1e1644,0 -2px #1e1644,0 4px #1e1644;margin:8px 0 clamp(20px,5vh,52px)}
+.bouton{display:inline-block;border:0;cursor:pointer;text-decoration:none;font:400 40px/1 Jersey,sans-serif;color:#5a2a1a;padding:18px 34px 24px;background:linear-gradient(#ffcf52 50%,#f0a832 50%);box-shadow:inset 0 3px #fff0a0,inset 3px 0 #fff0a0,inset 0 -9px #b0601e,0 -3px #5a2a1a,0 3px #5a2a1a,3px 0 #5a2a1a,-3px 0 #5a2a1a}
+.bouton:hover{filter:brightness(1.1)}.bouton:active{transform:translateY(3px)}.bouton:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:6px}
+.bouton[disabled]{filter:grayscale(.7);cursor:wait}
+#infos{margin-top:18px;color:#fff;font-size:26px;text-shadow:2px 0 #1e1644,-2px 0 #1e1644,0 2px #1e1644,0 -2px #1e1644;min-height:1.3em}
+section{max-width:1160px;margin:0 auto;padding:76px 24px 0}
+.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px}
+.photos figure{background:#1e2250;border:3px solid #4a549c;outline:3px solid #0c0e2a}
+.photos img{display:block;width:100%;aspect-ratio:96/57;object-fit:cover;image-rendering:auto}
+.photos figcaption{padding:14px 18px 18px}
+ol{list-style:none;padding:0;counter-reset:n;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:30px}
+ol li{counter-increment:n;padding-left:58px;position:relative}
+ol li::before{content:counter(n);position:absolute;left:0;top:0;width:42px;height:46px;font:400 34px/42px Jersey;text-align:center;color:#fff;background:#4e5fb0;box-shadow:inset 0 -5px #262c62,inset 0 2px #7f94dc}
+.note{margin-top:30px;color:#a9b4e6;max-width:68ch}
+.version{border-left:6px solid #4e5fb0;padding:2px 0 4px 20px;margin-bottom:24px;white-space:pre-line}
+.version:first-child{border-color:#ffcf52}
+#troupe{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:80px}
+#troupe i{width:112px;height:164px;background:url(images/persos.png) 0 0/896px 164px;image-rendering:pixelated}
+footer{background:#24462c;border-top:9px solid #6cc84a;text-align:center;padding:26px 20px 34px;color:#cfe8c0}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header id="scene">
+  <canvas width="480" height="270" aria-hidden="true"></canvas>
+  <div id="avant">
+    <h1><img id="logo" src="images/logo.png" alt="Voxelia"></h1>
+    <p class="sous">Explore, combats, construis, modifie tout.</p>
+    <a class="bouton" id="telecharger" href="Voxelia.zip" download>Télécharger</a>
+    <p id="infos" role="status">Gratuit, pour Windows</p>
+  </div>
+</header>
+<main>
+<section>
+  <h2>Ce qui t'attend</h2>
+  <div class="photos">
+    <figure><img src="images/chateau.jpg" alt="Un château en pierre sur une prairie violette" loading="lazy"><figcaption><h3>Des donjons partout</h3>Châteaux, temples, tours et cryptes, chacun avec son boss et ses coffres.</figcaption></figure>
+    <figure><img src="images/monde.jpg" alt="La carte du monde avec ses îles" loading="lazy"><figcaption><h3>Un monde à choisir</h3>Au hub, clique sur la planète et pars dans la zone que tu veux.</figcaption></figure>
+    <figure><img src="images/kraken.jpg" alt="Un plongeur face au Kraken dans les profondeurs" loading="lazy"><figcaption><h3>Le Kraken</h3>Il dort tout au fond de l'océan. Il peut t'ignorer. Ou pas.</figcaption></figure>
+    <figure><img src="images/pyramide.jpg" alt="Une grande pyramide aux blocs violets et turquoise" loading="lazy"><figcaption><h3>Mine et construis</h3>Récupère les blocs du monde et bâtis sur ton propre terrain.</figcaption></figure>
+    <figure><img src="images/recif.jpg" alt="Un récif de corail coloré" loading="lazy"><figcaption><h3>Collectionne</h3>Montures, familiers, bateaux, déguisements et poissons à pêcher.</figcaption></figure>
+    <figure><img src="images/mine.jpg" alt="Un boss dans une salle éclairée de lanternes" loading="lazy"><figcaption><h3>Joue avec tes amis</h3>Donne ton code, partez à l'aventure et créez votre club.</figcaption></figure>
+  </div>
+</section>
+<section>
+  <h2>Installer le jeu</h2>
+  <ol>
+    <li><h3>Télécharge</h3>Clique sur le bouton jaune en haut de la page.</li>
+    <li><h3>Dézippe</h3>Clic droit sur Voxelia.zip, puis « Extraire tout ». Le Bureau convient très bien.</li>
+    <li><h3>Ouvre le lanceur</h3>Lance Voxelia_Lanceur.exe, crée ton profil et clique sur JOUER.</li>
+  </ol>
+  <p class="note">Le lanceur regarde ce site à chaque ouverture. Quand une nouvelle version sort, il te propose de l'installer et garde tes parties. Windows peut demander une confirmation la première fois, parce que le jeu n'est pas signé. Si tu as un doute, demande à un adulte.</p>
+</section>
+<section>
+  <h2>Nouveautés</h2>
+  <div id="versions"><p>Chargement...</p></div>
+</section>
+<div id="troupe" aria-hidden="true"></div>
+</main>
+<footer>Voxelia est un jeu gratuit. Ce site ne garde aucune information sur toi.</footer>
+<script>
+// ---------- versions
+const $=s=>document.querySelector(s); let derniere=null;
+fetch('version.json?t='+Date.now()).then(r=>r.json()).then(v=>{
+  const l=v.versions; derniere=l.find(x=>x.fichier);
+  if(derniere) $('#infos').textContent=`Version ${derniere.version}, gratuit, pour Windows (${(derniere.taille/1e6).toFixed(0)} Mo)`;
+  $('#versions').replaceChildren(...l.map(x=>{const d=document.createElement('div');d.className='version';const h=document.createElement('h3');h.textContent='Version '+x.version;d.append(h,x.notes.replace(/^- /gm,'• '));return d}));
+}).catch(()=>{$('#versions').textContent='Les nouveautés ne se chargent pas pour le moment.'});
+
+// ---------- telechargement : on glisse l'adresse du site dans le zip, pour que le lanceur sache ou chercher les mises a jour
+const crc=b=>{let c=~0;for(const x of b){c^=x;for(let k=0;k<8;k++)c=c>>>1^(c&1?0xEDB88320:0)}return ~c>>>0};
+function ajoute(zip,nom,texte){
+  const e=new TextEncoder,n=e.encode(nom),d=e.encode(texte),v=new DataView(zip.buffer,zip.byteOffset),f=zip.length-22;
+  if(v.getUint32(f,true)!==0x06054b50) throw Error('zip'); const nb=v.getUint16(f+10,true),tc=v.getUint32(f+12,true),oc=v.getUint32(f+16,true),c=crc(d);
+  const commun=(w,o)=>{w.setUint16(o,20,true);w.setUint16(o+2,0,true);w.setUint16(o+4,0,true);w.setUint16(o+6,0,true);w.setUint16(o+8,0x5C21,true);w.setUint32(o+10,c,true);w.setUint32(o+14,d.length,true);w.setUint32(o+18,d.length,true);w.setUint16(o+22,n.length,true)};
+  const a=new Uint8Array(30+n.length+d.length),wa=new DataView(a.buffer);wa.setUint32(0,0x04034b50,true);commun(wa,4);a.set(n,30);a.set(d,30+n.length);
+  const b=new Uint8Array(46+n.length),wb=new DataView(b.buffer);wb.setUint32(0,0x02014b50,true);wb.setUint16(4,20,true);commun(wb,6);wb.setUint32(42,oc,true);b.set(n,46);
+  const g=zip.slice(f),wg=new DataView(g.buffer);wg.setUint16(8,nb+1,true);wg.setUint16(10,nb+1,true);wg.setUint32(12,tc+b.length,true);wg.setUint32(16,oc+a.length,true);
+  return new Blob([zip.subarray(0,oc),a,zip.subarray(oc,oc+tc),b,g],{type:'application/zip'});
+}
+const bt=$('#telecharger');
+bt.addEventListener('click',async ev=>{
+  if(!location.protocol.startsWith('http')||bt.dataset.oc) return; ev.preventDefault(); bt.dataset.oc=1; const avant=$('#infos').textContent;
+  const donne=(u,ici)=>{const a=document.createElement('a');a.href=u;a.download='Voxelia.zip';document.body.append(a);a.click();a.remove();if(ici)setTimeout(()=>URL.revokeObjectURL(u),6e4)}; const lien='Voxelia.zip'+(derniere?'?v='+derniere.version:'');
+  try{
+    const r=await fetch(lien); if(!r.ok) throw Error(r.status); const total=+(derniere?.taille||0),lu=r.body.getReader(),m=[];let n=0;
+    for(;;){const{done,value}=await lu.read();if(done)break;m.push(value);n+=value.length;$('#infos').textContent=`Téléchargement : ${total?Math.min(100,Math.round(n/total*100))+' %':(n/1e6).toFixed(1)+' Mo'}`}
+    const z=new Uint8Array(n);let o=0;for(const x of m){z.set(x,o);o+=x.length}
+    donne(URL.createObjectURL(ajoute(z,'Voxelia/site.txt',new URL('.',location.href).href)),true); $('#infos').textContent='C\'est téléchargé ! Dézippe-le, puis ouvre Voxelia_Lanceur.exe';
+  }catch(e){donne(lien);$('#infos').textContent=avant}
+  delete bt.dataset.oc;
+});
+
+// ---------- decor anime
+const cv=$('#scene canvas'),x=cv.getContext('2d'),I={},noms='jour_ciel jour_nuages jour_loin jour_eau jour_pres jour_ile0 jour_ile1 jour_chute0 jour_chute1 heros dragonnet'.split(' ');
+const NU=[[-13,82,167,62,0,0],[160,98,95,38,0,62],[325,68,154,66,0,100],[412,100,135,54,0,166],[-47,25,134,59,1,220],[365,5,147,63,1,279],[203,27,69,27,1,342]],IL=[[182,98,204,117,2,47],[317,103,334,123,2,47]]; let W=480,H=270;
+function taille(){const s=$('#scene'),a=s.clientWidth/s.clientHeight;H=270;W=Math.ceil(Math.max(a*270,200));cv.width=W;cv.height=H;const k=s.clientHeight/270;cv.style.width=W*k+'px';cv.style.height=H*k+'px'}
+function dessine(ms){
+  const t=ms/1000,ox=Math.round((480-W)*(W<480?.77:.5)); x.imageSmoothingEnabled=false;
+  const large=(im,y,sy,h)=>{for(let m=-3;m<=3;m++){const X=m*480-ox;if(X>=W||X+480<=0)continue;if(m%2){x.save();x.translate(X+480,0);x.scale(-1,1);x.drawImage(im,0,sy,480,h,0,y,480,h);x.restore()}else x.drawImage(im,0,sy,480,h,X,y,480,h)}};
+  const resp=(im,X,b,c,q)=>{const d=Math.sin(q*2.4)>0?1:0,y=b-im.height,w=im.width;x.drawImage(im,0,c,w,im.height-c,X,y+c,w,im.height-c);x.drawImage(im,0,0,w,c,X,y+d,w,c)};
+  large(I.jour_ciel,0,0,270);
+  for(const p of[0,1])for(const n of NU)if(n[4]===p){const T=Math.max(W,480)+180;let X=(n[0]-ox+t*(p?2.6:1.1)+170)%T;if(X<0)X+=T;x.drawImage(I.jour_nuages,0,n[5],n[2],n[3],Math.round(X-170),n[1],n[2],n[3])}
+  large(I.jour_loin,0,0,270);
+  IL.forEach((q,i)=>{const b=Math.round(Math.sin(t*.9+i*2)*1.6),c=I['jour_chute'+i];x.drawImage(I['jour_ile'+i],q[0]-ox,q[1]+b);x.drawImage(c,(Math.floor(t*11+i)%6)*q[4],0,q[4],q[5],q[2]-ox,q[3]+b,q[4],q[5])});
+  large(I.jour_eau,184,(Math.floor(t*5)%8)*86,86); large(I.jour_pres,0,0,270);
+  resp(I.heros,353-ox,209,26,t); resp(I.dragonnet,389-ox,197-Math.round(Math.max(0,Math.sin(t*.8)*9-6)),12,t*1.5+.7);
+}
+Promise.all(noms.map(n=>new Promise(ok=>{const i=I[n]=new Image;i.onload=ok;i.src=`images/${n}.png`}))).then(()=>{
+  const calme=matchMedia('(prefers-reduced-motion:reduce)').matches; let vu=0; const un=()=>{taille();dessine(calme?0:performance.now())}; un(); addEventListener('resize',un);
+  if(!calme){const f=ms=>{if(ms-vu>30&&scrollY<$('#scene').clientHeight){vu=ms;dessine(ms)}requestAnimationFrame(f)};requestAnimationFrame(f)}
+});
+for(let i=0;i<8;i++){const e=document.createElement('i');e.style.backgroundPositionX=-112*i+'px';$('#troupe').append(e)}
+</script>
+</body>
+</html>
