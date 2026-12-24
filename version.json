@@ -1,11 +1,15 @@
 {
  "versions": [
   {
-   "version": "1.23",
-   "notes": "- Il suffit de télécharger le lanceur : il installe le jeu tout seul.\n- Un raccourci est ajouté sur le Bureau.",
+   "version": "1.24",
+   "notes": "Ajoute d'un système de Survie",
    "fichier": "Voxelia.zip",
-   "taille": 12489247,
-   "sha256": "afc83666e3905f1be2c7817f77ae6bb308c59d49a3784d1830c74bd9d0cde4e4"
+   "taille": 12572318,
+   "sha256": "5a9c525b9740edde633bac4794d23b0541940fec972bd09465e9f76440cc61e2"
+  },
+  {
+   "version": "1.23",
+   "notes": "- Il suffit de télécharger le lanceur : il installe le jeu tout seul.\n- Un raccourci est ajouté sur le Bureau."
   },
   {
    "version": "1.22",
