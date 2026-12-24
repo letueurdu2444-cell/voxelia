@@ -48,7 +48,7 @@ footer{background:#24462c;border-top:9px solid #6cc84a;text-align:center;padding
   <div id="avant">
     <h1><img id="logo" src="images/logo.png" alt="Voxelia"></h1>
     <p class="sous">Explore, combats, construis, modifie tout.</p>
-    <a class="bouton" id="telecharger" href="Voxelia.zip" download>Télécharger</a>
+    <a class="bouton" id="telecharger" href="Voxelia_Lanceur.exe" download>Télécharger</a>
     <p id="infos" role="status">Gratuit, pour Windows</p>
   </div>
 </header>
@@ -67,11 +67,11 @@ footer{background:#24462c;border-top:9px solid #6cc84a;text-align:center;padding
 <section>
   <h2>Installer le jeu</h2>
   <ol>
-    <li><h3>Télécharge</h3>Clique sur le bouton jaune en haut de la page.</li>
-    <li><h3>Dézippe</h3>Clic droit sur Voxelia.zip, puis « Extraire tout ». Le Bureau convient très bien.</li>
-    <li><h3>Ouvre le lanceur</h3>Lance Voxelia_Lanceur.exe, crée ton profil et clique sur JOUER.</li>
+    <li><h3>Télécharge</h3>Clique sur le bouton jaune en haut de la page. Tu reçois le lanceur.</li>
+    <li><h3>Ouvre-le</h3>Lance Voxelia_Lanceur.exe et crée ton profil.</li>
+    <li><h3>Installe</h3>Clique sur Installer. Le lanceur télécharge le jeu et met un raccourci sur ton Bureau.</li>
   </ol>
-  <p class="note">Le lanceur regarde ce site à chaque ouverture. Quand une nouvelle version sort, il te propose de l'installer et garde tes parties. Windows peut demander une confirmation la première fois, parce que le jeu n'est pas signé. Si tu as un doute, demande à un adulte.</p>
+  <p class="note">Quand une nouvelle version sort, le lanceur te le dit et garde tes parties. Ton navigateur ou Windows peut demander une confirmation la première fois, parce que le jeu n'est pas signé. Si tu as un doute, demande à un adulte.</p>
 </section>
 <section>
   <h2>Nouveautés</h2>
@@ -85,33 +85,12 @@ footer{background:#24462c;border-top:9px solid #6cc84a;text-align:center;padding
 const $=s=>document.querySelector(s); let derniere=null;
 fetch('version.json?t='+Date.now()).then(r=>r.json()).then(v=>{
   const l=v.versions; derniere=l.find(x=>x.fichier);
-  if(derniere) $('#infos').textContent=`Version ${derniere.version}, gratuit, pour Windows (${(derniere.taille/1e6).toFixed(0)} Mo)`;
+  if(derniere) $('#infos').textContent=`Version ${derniere.version}, gratuit, pour Windows`;
   $('#versions').replaceChildren(...l.map(x=>{const d=document.createElement('div');d.className='version';const h=document.createElement('h3');h.textContent='Version '+x.version;d.append(h,x.notes.replace(/^- /gm,'• '));return d}));
 }).catch(()=>{$('#versions').textContent='Les nouveautés ne se chargent pas pour le moment.'});
 
-// ---------- telechargement : on glisse l'adresse du site dans le zip, pour que le lanceur sache ou chercher les mises a jour
-const crc=b=>{let c=~0;for(const x of b){c^=x;for(let k=0;k<8;k++)c=c>>>1^(c&1?0xEDB88320:0)}return ~c>>>0};
-function ajoute(zip,nom,texte){
-  const e=new TextEncoder,n=e.encode(nom),d=e.encode(texte),v=new DataView(zip.buffer,zip.byteOffset),f=zip.length-22;
-  if(v.getUint32(f,true)!==0x06054b50) throw Error('zip'); const nb=v.getUint16(f+10,true),tc=v.getUint32(f+12,true),oc=v.getUint32(f+16,true),c=crc(d);
-  const commun=(w,o)=>{w.setUint16(o,20,true);w.setUint16(o+2,0,true);w.setUint16(o+4,0,true);w.setUint16(o+6,0,true);w.setUint16(o+8,0x5C21,true);w.setUint32(o+10,c,true);w.setUint32(o+14,d.length,true);w.setUint32(o+18,d.length,true);w.setUint16(o+22,n.length,true)};
-  const a=new Uint8Array(30+n.length+d.length),wa=new DataView(a.buffer);wa.setUint32(0,0x04034b50,true);commun(wa,4);a.set(n,30);a.set(d,30+n.length);
-  const b=new Uint8Array(46+n.length),wb=new DataView(b.buffer);wb.setUint32(0,0x02014b50,true);wb.setUint16(4,20,true);commun(wb,6);wb.setUint32(42,oc,true);b.set(n,46);
-  const g=zip.slice(f),wg=new DataView(g.buffer);wg.setUint16(8,nb+1,true);wg.setUint16(10,nb+1,true);wg.setUint32(12,tc+b.length,true);wg.setUint32(16,oc+a.length,true);
-  return new Blob([zip.subarray(0,oc),a,zip.subarray(oc,oc+tc),b,g],{type:'application/zip'});
-}
-const bt=$('#telecharger');
-bt.addEventListener('click',async ev=>{
-  if(!location.protocol.startsWith('http')||bt.dataset.oc) return; ev.preventDefault(); bt.dataset.oc=1; const avant=$('#infos').textContent;
-  const donne=(u,ici)=>{const a=document.createElement('a');a.href=u;a.download='Voxelia.zip';document.body.append(a);a.click();a.remove();if(ici)setTimeout(()=>URL.revokeObjectURL(u),6e4)}; const lien='Voxelia.zip'+(derniere?'?v='+derniere.version:'');
-  try{
-    const r=await fetch(lien); if(!r.ok) throw Error(r.status); const total=+(derniere?.taille||0),lu=r.body.getReader(),m=[];let n=0;
-    for(;;){const{done,value}=await lu.read();if(done)break;m.push(value);n+=value.length;$('#infos').textContent=`Téléchargement : ${total?Math.min(100,Math.round(n/total*100))+' %':(n/1e6).toFixed(1)+' Mo'}`}
-    const z=new Uint8Array(n);let o=0;for(const x of m){z.set(x,o);o+=x.length}
-    donne(URL.createObjectURL(ajoute(z,'Voxelia/site.txt',new URL('.',location.href).href)),true); $('#infos').textContent='C\'est téléchargé ! Dézippe-le, puis ouvre Voxelia_Lanceur.exe';
-  }catch(e){donne(lien);$('#infos').textContent=avant}
-  delete bt.dataset.oc;
-});
+// ---------- telechargement : seulement le lanceur, il installe le jeu tout seul
+$('#telecharger').addEventListener('click',()=>{$('#infos').textContent='Ouvre Voxelia_Lanceur.exe quand le téléchargement est fini'});
 
 // ---------- decor anime
 const cv=$('#scene canvas'),x=cv.getContext('2d'),I={},noms='jour_ciel jour_nuages jour_loin jour_eau jour_pres jour_ile0 jour_ile1 jour_chute0 jour_chute1 heros dragonnet'.split(' ');

@@ -1,11 +1,15 @@
 {
  "versions": [
   {
-   "version": "1.22",
-   "notes": "- Voxelia a son site internet : le lanceur y cherche les mises à jour.\n- Tes amis téléchargent le jeu sur le site, et ils n'ont rien à régler.",
+   "version": "1.23",
+   "notes": "- Il suffit de télécharger le lanceur : il installe le jeu tout seul.\n- Un raccourci est ajouté sur le Bureau.",
    "fichier": "Voxelia.zip",
-   "taille": 12466959,
-   "sha256": "760ccbf391812aa6d65d3ab6bf5aa871b6a8f3a039237c3f8107ba81df24b2b8"
+   "taille": 12489247,
+   "sha256": "afc83666e3905f1be2c7817f77ae6bb308c59d49a3784d1830c74bd9d0cde4e4"
+  },
+  {
+   "version": "1.22",
+   "notes": "- Voxelia a son site internet : le lanceur y cherche les mises à jour.\n- Tes amis téléchargent le jeu sur le site, et ils n'ont rien à régler."
   },
   {
    "version": "1.21",
