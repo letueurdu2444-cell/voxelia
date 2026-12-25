@@ -170,6 +170,29 @@
      "nombre": 0
     }
    ]
+  },
+  {
+   "id": "mods",
+   "nom": "Mods",
+   "cache": false,
+   "blocs": [
+    {
+     "type": "entete",
+     "logo": false,
+     "titre": "Mods des joueurs",
+     "texte": "Créés par les joueurs, vérifiés un par un.",
+     "bouton": "",
+     "lien": "",
+     "version": false,
+     "decor": "jour",
+     "taille": "petite"
+    },
+    {
+     "type": "mods",
+     "titre": "",
+     "texte": "Pour en installer un : ouvre Voxelia, clique sur **Mods**, puis sur **Installer**. Tu peux aussi le désinstaller au même endroit."
+    }
+   ]
   }
  ]
 }
