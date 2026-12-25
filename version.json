@@ -1,11 +1,15 @@
 {
  "versions": [
   {
-   "version": "1.31",
-   "notes": "partage de mod et verifications",
+   "version": "1.32",
+   "notes": "mod vérifications",
    "fichier": "Voxelia.zip",
-   "taille": 15553101,
-   "sha256": "5725aeb4d42a38e509b946e009b668112074b3cf284d90b0b35d93ee8629ac19"
+   "taille": 15352917,
+   "sha256": "aad162a16df1a29c637cc09a06c4debcc169ede11a1b573982852b8df93e6dad"
+  },
+  {
+   "version": "1.31",
+   "notes": "partage de mod et verifications"
   },
   {
    "version": "1.30",
