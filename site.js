@@ -1,7 +1,7 @@
 'use strict';
 // Le contenu des pages est dans contenu.json. Ce fichier le dessine. Le panneau admin (admin.html) modifie contenu.json.
 const APERCU=new URLSearchParams(location.search).has('apercu')&&parent!==window;
-let SITE=null,VERSIONS=[],MEDIAS={};
+let SITE=null,VERSIONS=[],MEDIAS={},MODS=null;const lit=f=>fetch(f+'?t='+Date.now()).then(r=>{if(!r.ok)throw Error(r.status);return r.json()});
 const el=(n,a={},...e)=>{const x=document.createElement(n);for(const[k,v]of Object.entries(a)){if(v==null||v===false)continue;if(k==='class')x.className=v;else if(k.startsWith('on'))x.addEventListener(k.slice(2),v);else x.setAttribute(k,v===true?'':v)}x.append(...e.flat().filter(y=>y!=null&&y!==''));return x};
 /** Adresse d'un lien : une autre page du site (#nom), un site https ou un mail. Tout le reste est refuse. */
 function lien(u){u=String(u||'').trim();if(!u)return null;if(u[0]==='#')return '?p='+encodeURIComponent(u.slice(1));if(/^(https:\/\/|mailto:)/i.test(u))return u;if(/^[\w.-]+\.(zip|exe|pdf|png|jpe?g|webp|gif|mp4|webm)$/i.test(u)||/^(medias|images)\/[\w./-]+$/i.test(u))return u;return null}
@@ -33,10 +33,19 @@ const BLOCS={
   bouton:b=>el('section',{class:'bloc',style:b.cote==='gauche'?null:'text-align:center'},bouton(b.texte,b.lien)),
   nouveautes:b=>el('section',{class:'bloc'},h2(b.titre),VERSIONS.slice(0,+b.nombre||99).map(v=>el('div',{class:'version'},el('h3',{},'Version '+v.version),String(v.notes||'').replace(/^- /gm,'• ')))),
   questions:b=>el('section',{class:'bloc'},h2(b.titre),(b.liste||[]).map(c=>el('details',{open:APERCU},el('summary',{},c.titre||'...'),el('div',{},riche(c.texte))))),
+  mods:b=>{const s=el('section',{class:'bloc'},h2(b.titre),b.texte?el('div',{class:'texte'},riche(b.texte)):null),z=el('div',{},'Chargement des mods...');s.append(z);(MODS?Promise.resolve(MODS):lit('mods/catalogue.json').then(x=>x.mods).catch(()=>[])).then(l=>{MODS=l;montreMods(z,l)});return s},
   troupe:()=>el('section',{class:'bloc troupe','aria-hidden':'true'},[...Array(8).keys()].map(i=>el('i',{style:`background-position-x:${-112*i}px`}))),
   // le code du createur est isole : il ne peut pas lire le reste du site
   html:b=>el('section',{class:'bloc'},h2(b.titre),el('iframe',{class:'cadre-html',sandbox:'allow-scripts allow-popups allow-forms',srcdoc:b.code||'',style:`height:${Math.min(3000,Math.max(40,+b.hauteur||300))}px`,title:b.titre||'Contenu',loading:'lazy'})),
 };
+const chemin=(u,x)=>/^mods\/[\w.-]+$/.test(u||'')&&u.endsWith(x)?u:'',NOMS={blocs:['bloc','blocs'],minerais:['minerai','minerais'],objets:['objet','objets'],monstres:['monstre','monstres'],collection:['monture ou tenue','montures ou tenues'],vivres:['nourriture','nourritures'],classes:['classe','classes'],quetes:['quête','quêtes'],poissons:['poisson','poissons'],donjons:['donjon','donjons'],biomes:['zone','zones'],evenements:['événement','événements']};
+function montreMods(z,l){
+  if(!l.length){z.replaceChildren(el('p',{},'Aucun mod publié pour l\'instant. Le premier sera peut-être le tien !'));return}
+  const g=el('div',{class:'cartes mods'}),q=el('input',{type:'search',placeholder:'Chercher un mod ou un auteur','aria-label':'Chercher un mod',oninput:()=>dessin()}),rien=el('p',{hidden:true},'Aucun mod ne correspond.');
+  const dessin=()=>{const t=q.value.trim().toLowerCase(),v=l.filter(m=>!t||[m.nom,m.auteur,m.description].join(' ').toLowerCase().includes(t));rien.hidden=!!v.length;g.replaceChildren(...v.map(m=>{const i=chemin(m.image,'.jpg'),f=chemin(m.fichier,'.zip'),c=Object.entries(m.contenu||{}).filter(([k,n])=>NOMS[k]&&n>0).map(([k,n])=>`${n} ${NOMS[k][n>1?1:0]}`).join(', ');
+    return el('article',{class:'carte'},i?el('img',{src:i,alt:'',loading:'lazy'}):null,el('div',{},el('h3',{},m.nom),el('p',{class:'petit'},`par ${m.auteur}, version ${m.version}`),el('p',{},m.description),c?el('p',{class:'petit'},c):null,f?el('p',{class:'installe'},el('button',{type:'button',class:'bouton mini',onclick:()=>{if(APERCU)return;const d=el('dialog',{class:'aide',onclose:()=>d.remove()},el('h3',{},'Installer « '+m.nom+' »'),el('ol',{},el('li',{},'Ouvre Voxelia, puis clique sur ',el('strong',{},'Mods'),'.'),el('li',{},'Dans ',el('strong',{},'Mods des joueurs'),', cherche ',el('strong',{},m.nom),'.'),el('li',{},'Clique sur ',el('strong',{},'Installer'),'. Pour l\'enlever, clique sur ',el('strong',{},'Désinstaller'),' au même endroit.')),el('p',{class:'petit'},'Tu peux aussi ',el('a',{href:f,download:m.id+'.zip'},'télécharger le fichier'),' et le glisser dans l\'Atelier du jeu.'),el('button',{type:'button',class:'bouton mini',onclick:()=>d.close()},'Compris'));document.body.append(d);d.showModal()}},'Installer')):null))}))};
+  z.replaceChildren(l.length>6?q:'',g,rien);dessin();
+}
 let page=null;
 function dessine(id){
   const s=SITE,p=s.pages.find(x=>x.id===id)||(id?null:s.pages[0]);for(const k of['fond','titre','texte','bouton'])if(/^#[0-9a-f]{6}$/i.test(s.couleurs?.[k]||''))document.documentElement.style.setProperty('--'+k,s.couleurs[k]);
@@ -65,10 +74,9 @@ async function decor(cv,boite,nuit,heros){
 // ---------- depart
 if(APERCU){
   document.body.classList.add('apercu');let choisi=-1;const montre=()=>document.querySelectorAll('[data-i]').forEach(n=>n.classList.toggle('choisi',+n.dataset.i===choisi));
-  addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==parent||!e.data?.site)return;const y=scrollY,meme=page===e.data.page;SITE=e.data.site;VERSIONS=e.data.versions;MEDIAS=e.data.medias;dessine(e.data.page);if(choisi!==e.data.bloc){choisi=e.data.bloc;montre();const n=document.querySelector(`[data-i="${choisi}"]`);if(n){const r=n.getBoundingClientRect();scrollTo({top:Math.max(0,scrollY+r.top-Math.max(70,(innerHeight-r.height)/2)),behavior:'instant'})}}else{montre();if(meme)scrollTo({top:y,behavior:'instant'})}});
+  addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==parent||!e.data?.site)return;const y=scrollY,meme=page===e.data.page;SITE=e.data.site;VERSIONS=e.data.versions;MEDIAS=e.data.medias;MODS=e.data.mods||[];dessine(e.data.page);if(choisi!==e.data.bloc){choisi=e.data.bloc;montre();const n=document.querySelector(`[data-i="${choisi}"]`);if(n){const r=n.getBoundingClientRect();scrollTo({top:Math.max(0,scrollY+r.top-Math.max(70,(innerHeight-r.height)/2)),behavior:'instant'})}}else{montre();if(meme)scrollTo({top:y,behavior:'instant'})}});
   addEventListener('click',e=>{if(e.target.closest('#menu'))return;e.preventDefault();const n=e.target.closest('[data-i]');if(n)parent.postMessage({bloc:+n.dataset.i},location.origin)},true);
   parent.postMessage({pret:1},location.origin);
 }else{
-  const lit=f=>fetch(f+'?t='+Date.now()).then(r=>{if(!r.ok)throw Error(r.status);return r.json()});
   Promise.all([lit('contenu.json'),lit('version.json').catch(()=>({versions:[]}))]).then(([s,v])=>{SITE=s;VERSIONS=v.versions;const va=()=>dessine(new URLSearchParams(location.search).get('p'));va();addEventListener('popstate',va)}).catch(()=>{document.getElementById('page').textContent='Le site ne se charge pas pour le moment. Réessaie dans une minute.'});
 }

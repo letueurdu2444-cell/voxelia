@@ -35,3 +35,4 @@ dialog{background:var(--f);color:var(--t);border:3px solid var(--b);padding:22px
 .point{display:inline-block;width:10px;height:10px;margin-right:8px;background:var(--j)}.point.encours{background:#5fc6ff}.point.regle{background:#5fd07a}
 .bug .dit{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px}.bug pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--n);padding:10px;margin:10px 0;font:13px/1.45 ui-monospace,Consolas,monospace}.bug .vue{width:100%;margin-top:12px;display:block;cursor:zoom-in}summary{cursor:pointer}
 .pas{padding-left:1.4em;margin:14px 0}.pas li{margin-bottom:12px}
+.alertes{padding-left:1.2em;color:#ffb86a;margin:6px 0}.textures{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.pixel{width:48px;height:48px;image-rendering:pixelated;background:var(--n)}
