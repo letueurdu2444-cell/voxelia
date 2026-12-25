@@ -1,11 +1,15 @@
 {
  "versions": [
   {
-   "version": "1.25",
-   "notes": "Moteur de moding en version beta pour créer vos Mod",
+   "version": "1.26",
+   "notes": "plus d'options dans les paramétres",
    "fichier": "Voxelia.zip",
-   "taille": 13457048,
-   "sha256": "5e2d2d8c70bbbceb15396158df0393aa369b25c4e3cfe5925d642cc76445d813"
+   "taille": 14178789,
+   "sha256": "fe9c13d1332633842397b31aa5a1aa6e3c99b2efc2c7ccc56abba577d62727e5"
+  },
+  {
+   "version": "1.25",
+   "notes": "Moteur de moding en version beta pour créer vos Mod"
   },
   {
    "version": "1.24",
