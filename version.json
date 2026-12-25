@@ -1,11 +1,15 @@
 {
  "versions": [
   {
-   "version": "1.29",
-   "notes": "Prise en compte de manettes",
+   "version": "1.30",
+   "notes": "Bouton Rapporter un Bug",
    "fichier": "Voxelia.zip",
-   "taille": 14906935,
-   "sha256": "ea4cacb28b05508072e5c5f2b6e59dcdab747870649a749e9cb03a4822be0d31"
+   "taille": 15056577,
+   "sha256": "8e662e7b44f852cc228903386411e4da0339ce7ed46cede2958f1e8ee1cc8f38"
+  },
+  {
+   "version": "1.29",
+   "notes": "Prise en compte de manettes"
   },
   {
    "version": "1.28",
