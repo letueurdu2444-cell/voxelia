@@ -1,11 +1,15 @@
 {
  "versions": [
   {
-   "version": "1.26",
-   "notes": "plus d'options dans les paramétres",
+   "version": "1.27",
+   "notes": "",
    "fichier": "Voxelia.zip",
-   "taille": 14178789,
-   "sha256": "fe9c13d1332633842397b31aa5a1aa6e3c99b2efc2c7ccc56abba577d62727e5"
+   "taille": 14224670,
+   "sha256": "f89bf2c3517f8f7d8117a31ec6a2f1f75611e9d187420ed0523bf94865acf37e"
+  },
+  {
+   "version": "1.26",
+   "notes": "plus d'options dans les paramétres"
   },
   {
    "version": "1.25",
