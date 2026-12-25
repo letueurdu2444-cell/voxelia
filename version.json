@@ -1,11 +1,15 @@
 {
  "versions": [
   {
-   "version": "1.27",
-   "notes": "",
+   "version": "1.28",
+   "notes": "réglages bug écran noir",
    "fichier": "Voxelia.zip",
-   "taille": 14224670,
-   "sha256": "f89bf2c3517f8f7d8117a31ec6a2f1f75611e9d187420ed0523bf94865acf37e"
+   "taille": 14443054,
+   "sha256": "47147cbf1f8233989a7c7e4d822b00b9b3e3145dffae0f793c9fd054c1a83819"
+  },
+  {
+   "version": "1.27",
+   "notes": ""
   },
   {
    "version": "1.26",
