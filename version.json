@@ -1,11 +1,15 @@
 {
  "versions": [
   {
-   "version": "1.28",
-   "notes": "réglages bug écran noir",
+   "version": "1.29",
+   "notes": "Prise en compte de manettes",
    "fichier": "Voxelia.zip",
-   "taille": 14443054,
-   "sha256": "47147cbf1f8233989a7c7e4d822b00b9b3e3145dffae0f793c9fd054c1a83819"
+   "taille": 14906935,
+   "sha256": "ea4cacb28b05508072e5c5f2b6e59dcdab747870649a749e9cb03a4822be0d31"
+  },
+  {
+   "version": "1.28",
+   "notes": "réglages bug écran noir"
   },
   {
    "version": "1.27",
