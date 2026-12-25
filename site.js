@@ -38,7 +38,7 @@ const BLOCS={
   // le code du createur est isole : il ne peut pas lire le reste du site
   html:b=>el('section',{class:'bloc'},h2(b.titre),el('iframe',{class:'cadre-html',sandbox:'allow-scripts allow-popups allow-forms',srcdoc:b.code||'',style:`height:${Math.min(3000,Math.max(40,+b.hauteur||300))}px`,title:b.titre||'Contenu',loading:'lazy'})),
 };
-const chemin=(u,x)=>/^mods\/[\w.-]+$/.test(u||'')&&u.endsWith(x)?u:'',NOMS={blocs:['bloc','blocs'],minerais:['minerai','minerais'],objets:['objet','objets'],monstres:['monstre','monstres'],collection:['monture ou tenue','montures ou tenues'],vivres:['nourriture','nourritures'],classes:['classe','classes'],quetes:['quête','quêtes'],poissons:['poisson','poissons'],donjons:['donjon','donjons'],biomes:['zone','zones'],evenements:['événement','événements']};
+const chemin=(u,x)=>/^mods\/[\w.-]+$/.test(u||'')&&u.endsWith(x)?u:'',NOMS={blocs:['bloc','blocs'],minerais:['minerai','minerais'],objets:['objet','objets'],monstres:['monstre','monstres'],collection:['monture ou tenue','montures ou tenues'],vivres:['nourriture','nourritures'],classes:['classe','classes'],quetes:['quête','quêtes'],poissons:['poisson','poissons'],donjons:['donjon','donjons'],biomes:['zone','zones'],evenements:['événement','événements'],sons:['son','sons']};
 function montreMods(z,l){
   if(!l.length){z.replaceChildren(el('p',{},'Aucun mod publié pour l\'instant. Le premier sera peut-être le tien !'));return}
   const g=el('div',{class:'cartes mods'}),q=el('input',{type:'search',placeholder:'Chercher un mod ou un auteur','aria-label':'Chercher un mod',oninput:()=>dessin()}),rien=el('p',{hidden:true},'Aucun mod ne correspond.');
