@@ -1,11 +1,15 @@
 {
  "versions": [
   {
-   "version": "1.32",
-   "notes": "mod vérifications",
+   "version": "1.33",
+   "notes": "options de monding en plus",
    "fichier": "Voxelia.zip",
-   "taille": 15352917,
-   "sha256": "aad162a16df1a29c637cc09a06c4debcc169ede11a1b573982852b8df93e6dad"
+   "taille": 16997994,
+   "sha256": "cdc227dde961c63785ec1944c344fd5abcf069594695a9ce2decae1c7ad0eb90"
+  },
+  {
+   "version": "1.32",
+   "notes": "mod vérifications"
   },
   {
    "version": "1.31",
