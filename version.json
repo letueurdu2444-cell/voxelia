@@ -1,11 +1,15 @@
 {
  "versions": [
   {
-   "version": "1.38",
-   "notes": "correction de bug",
+   "version": "1.39",
+   "notes": "Vue FPS ajouter",
    "fichier": "Voxelia.zip",
-   "taille": 17534392,
-   "sha256": "123a8c4d38ea19261fbc62ba485743daa7f830903f2b599edf47dd3f86b6524f"
+   "taille": 17604863,
+   "sha256": "42d9fed54ead96444031bfaa712efe6cc740c65debc76c93e499d115248b7c17"
+  },
+  {
+   "version": "1.38",
+   "notes": "correction de bug"
   },
   {
    "version": "1.37",
