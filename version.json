@@ -1,11 +1,15 @@
 {
  "versions": [
   {
-   "version": "1.41",
-   "notes": "amélioration Visual  des personnage et meilleur pixel",
+   "version": "1.42",
+   "notes": "nouveaux HUD et survie",
    "fichier": "Voxelia.zip",
-   "taille": 17756418,
-   "sha256": "541a2ea6776a3d63cc0d25bb9f43e76b31bb1458c57102f4643901635fac0fad"
+   "taille": 17968695,
+   "sha256": "2bd85cb238b0b64a5569349409029fdff3a3db0e40754505d114105ae788acc9"
+  },
+  {
+   "version": "1.41",
+   "notes": "amélioration Visual  des personnage et meilleur pixel"
   },
   {
    "version": "1.40",
