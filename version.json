@@ -1,11 +1,15 @@
 {
  "versions": [
   {
-   "version": "1.37",
+   "version": "1.38",
    "notes": "correction de bug",
    "fichier": "Voxelia.zip",
-   "taille": 17443734,
-   "sha256": "a6b463c17d9e8f3602b95e66a3b79ccbf067b99d1ea3a71adad4eeed6de6d3f0"
+   "taille": 17534392,
+   "sha256": "123a8c4d38ea19261fbc62ba485743daa7f830903f2b599edf47dd3f86b6524f"
+  },
+  {
+   "version": "1.37",
+   "notes": "correction de bug"
   },
   {
    "version": "1.36",
