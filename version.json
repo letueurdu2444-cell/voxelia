@@ -1,11 +1,15 @@
 {
  "versions": [
   {
-   "version": "1.39",
-   "notes": "Vue FPS ajouter",
+   "version": "1.40",
+   "notes": "Amélioration des textures",
    "fichier": "Voxelia.zip",
-   "taille": 17604863,
-   "sha256": "42d9fed54ead96444031bfaa712efe6cc740c65debc76c93e499d115248b7c17"
+   "taille": 17603783,
+   "sha256": "18429fcac84c92f6cfa5d73629991d40b5668bf78dabf8303127d933358b05db"
+  },
+  {
+   "version": "1.39",
+   "notes": "Vue FPS ajouter"
   },
   {
    "version": "1.38",
