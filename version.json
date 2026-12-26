@@ -1,11 +1,15 @@
 {
  "versions": [
   {
-   "version": "1.40",
-   "notes": "Amélioration des textures",
+   "version": "1.41",
+   "notes": "amélioration Visual  des personnage et meilleur pixel",
    "fichier": "Voxelia.zip",
-   "taille": 17603783,
-   "sha256": "18429fcac84c92f6cfa5d73629991d40b5668bf78dabf8303127d933358b05db"
+   "taille": 17756418,
+   "sha256": "541a2ea6776a3d63cc0d25bb9f43e76b31bb1458c57102f4643901635fac0fad"
+  },
+  {
+   "version": "1.40",
+   "notes": "Amélioration des textures"
   },
   {
    "version": "1.39",
