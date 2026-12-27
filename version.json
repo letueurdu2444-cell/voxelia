@@ -1,11 +1,15 @@
 {
  "versions": [
   {
-   "version": "1.42",
-   "notes": "nouveaux HUD et survie",
+   "version": "1.43",
+   "notes": "Vous pouvez fair des texture pack dans Atelier",
    "fichier": "Voxelia.zip",
-   "taille": 17968695,
-   "sha256": "2bd85cb238b0b64a5569349409029fdff3a3db0e40754505d114105ae788acc9"
+   "taille": 18017110,
+   "sha256": "9a0d44dc9b2db6d40da0664e97b9bab699b2f9f2bfefedb40789a6a660ebc168"
+  },
+  {
+   "version": "1.42",
+   "notes": "nouveaux HUD et survie"
   },
   {
    "version": "1.41",
