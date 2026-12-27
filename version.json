@@ -1,11 +1,15 @@
 {
  "versions": [
   {
-   "version": "1.43",
-   "notes": "Vous pouvez fair des texture pack dans Atelier",
+   "version": "1.44",
+   "notes": "Serveur Local",
    "fichier": "Voxelia.zip",
-   "taille": 18017110,
-   "sha256": "9a0d44dc9b2db6d40da0664e97b9bab699b2f9f2bfefedb40789a6a660ebc168"
+   "taille": 20988402,
+   "sha256": "86e1163988414f9ec14a62f062ffa7f58c13533f72fc9b5fb87a92d8da826acf"
+  },
+  {
+   "version": "1.43",
+   "notes": "Vous pouvez fair des texture pack dans Atelier"
   },
   {
    "version": "1.42",
