@@ -1,11 +1,15 @@
 {
  "versions": [
   {
-   "version": "1.46",
-   "notes": "meilleur graphisme et son et animation",
+   "version": "1.47",
+   "notes": "bug corriger",
    "fichier": "Voxelia.zip",
-   "taille": 24812714,
-   "sha256": "7d922dda817a1cc1651ab36a11783ab438cf6d411d62012f916254d1d93cf064"
+   "taille": 24913380,
+   "sha256": "9acd7000f760b81f2a3da1218e81b63774999b7d39fadcdc5ba00b76fef1b537"
+  },
+  {
+   "version": "1.46",
+   "notes": "meilleur graphisme et son et animation"
   },
   {
    "version": "1.45",
