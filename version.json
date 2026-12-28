@@ -1,11 +1,15 @@
 {
  "versions": [
   {
-   "version": "1.44",
-   "notes": "Serveur Local",
+   "version": "1.45",
+   "notes": "meilleur animation et son",
    "fichier": "Voxelia.zip",
-   "taille": 20988402,
-   "sha256": "86e1163988414f9ec14a62f062ffa7f58c13533f72fc9b5fb87a92d8da826acf"
+   "taille": 24969387,
+   "sha256": "ade559fa937e6e5d4f801eebc26aaa2c85aff876d5cc149cfbad170ad223e765"
+  },
+  {
+   "version": "1.44",
+   "notes": "Serveur Local"
   },
   {
    "version": "1.43",
