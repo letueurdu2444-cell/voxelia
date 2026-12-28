@@ -1,11 +1,15 @@
 {
  "versions": [
   {
-   "version": "1.47",
-   "notes": "bug corriger",
+   "version": "1.48",
+   "notes": "voyage galactique ????",
    "fichier": "Voxelia.zip",
-   "taille": 24913380,
-   "sha256": "9acd7000f760b81f2a3da1218e81b63774999b7d39fadcdc5ba00b76fef1b537"
+   "taille": 24860644,
+   "sha256": "bfb4c1553e51f3db07fe5795e1fddc918963fe95fb362b87703f393bc3439c84"
+  },
+  {
+   "version": "1.47",
+   "notes": "bug corriger"
   },
   {
    "version": "1.46",
