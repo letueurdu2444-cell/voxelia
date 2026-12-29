@@ -1,11 +1,15 @@
 {
  "versions": [
   {
-   "version": "1.48",
-   "notes": "voyage galactique ????",
+   "version": "1.49",
+   "notes": "modification du HUB",
    "fichier": "Voxelia.zip",
-   "taille": 24860644,
-   "sha256": "bfb4c1553e51f3db07fe5795e1fddc918963fe95fb362b87703f393bc3439c84"
+   "taille": 24202473,
+   "sha256": "b19870a6d13a0f2ba6ee111de369cf26cfe10e1a93d639fe4e68ae6d2bddcc5b"
+  },
+  {
+   "version": "1.48",
+   "notes": "voyage galactique ????"
   },
   {
    "version": "1.47",
