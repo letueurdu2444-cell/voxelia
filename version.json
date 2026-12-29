@@ -1,11 +1,15 @@
 {
  "versions": [
   {
-   "version": "1.50.1",
-   "notes": "correction de la tenue des Armes",
+   "version": "1.51",
+   "notes": "correction de bug",
    "fichier": "Voxelia.zip",
-   "taille": 25096203,
-   "sha256": "6b7587c1dd5dcba97018658f4acdb6ac92790a51dee1270e43b890482010e0de"
+   "taille": 24426798,
+   "sha256": "59b73c0423b2161564ccf7f277dcc10f01862d16f14c650e6634417b327f06db"
+  },
+  {
+   "version": "1.50.1",
+   "notes": "correction de la tenue des Armes"
   },
   {
    "version": "1.50",
