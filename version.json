@@ -1,11 +1,15 @@
 {
  "versions": [
   {
-   "version": "1.49",
-   "notes": "modification du HUB",
+   "version": "1.50",
+   "notes": "bug corriger",
    "fichier": "Voxelia.zip",
-   "taille": 24202473,
-   "sha256": "b19870a6d13a0f2ba6ee111de369cf26cfe10e1a93d639fe4e68ae6d2bddcc5b"
+   "taille": 24398806,
+   "sha256": "477778ec84d21ad16c5236104fae0bea51ed97d325d32f749c13f68a31f183fc"
+  },
+  {
+   "version": "1.49",
+   "notes": "modification du HUB"
   },
   {
    "version": "1.48",
