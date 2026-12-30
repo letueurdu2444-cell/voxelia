@@ -1,12 +1,16 @@
 {
  "versions": [
   {
-   "version": "1.52",
-   "code": "1.52",
-   "notes": "",
+   "version": "1.53",
+   "code": "1.53",
+   "notes": "une Nouveaux systeme VoxelDéx MMMmm",
    "fichier": "Voxelia.zip",
-   "taille": 24652914,
-   "sha256": "3e388d7d8bd1c1680b48c03a225924535d0047a0e8e6c5b984da8686b8c7292d"
+   "taille": 25010707,
+   "sha256": "ea77e2fa830e2e1e031bcfb40180221e1f510664269a7ee60d2ff39c39eb92ef"
+  },
+  {
+   "version": "1.52",
+   "notes": ""
   },
   {
    "version": "1.51",
@@ -150,21 +154,21 @@
   }
  ],
  "autres": {
-  "code": "1.52",
+  "code": "1.53",
   "mac_arm": {
    "fichier": "jeu_mac_arm.zip",
-   "taille": 20723602,
-   "sha256": "b1a83853b2c997d56f8763ab836ffc36d5535c81a869394903b0c4ae24ff3b20"
+   "taille": 20991795,
+   "sha256": "0ccdd6bcc9729a557575d7f2fa81a893b455e1cd4ade0b9de5f4d7c3133a0473"
   },
   "mac_intel": {
    "fichier": "jeu_mac_intel.zip",
-   "taille": 21852812,
-   "sha256": "fa4f3654c9c09e86e6a34d99dc872a5333fc922f0067f13040fd2832e4273a5d"
+   "taille": 22137547,
+   "sha256": "7cb1d02f797254e6a2e35d4faef95f504620a9b97628b65e2b78923d73d5e1b0"
   },
   "linux": {
    "fichier": "jeu_linux.zip",
-   "taille": 23070289,
-   "sha256": "116ebbb60ac91731c6a4dfca1b49d00a1e4e7f4f164334668acdf80026448283"
+   "taille": 23295362,
+   "sha256": "c1fd541abe081375d280b6629b33c454ca59eb6714f8c8c2b1eb0afc8ae12c70"
   }
  }
 }
