@@ -147,5 +147,23 @@
    "version": "1.18",
    "notes": "- Des océans très profonds, des animaux marins, et le Kraken."
   }
- ]
+ ],
+ "autres": {
+  "code": "1.52",
+  "mac_arm": {
+   "fichier": "jeu_mac_arm.zip",
+   "taille": 20723602,
+   "sha256": "b1a83853b2c997d56f8763ab836ffc36d5535c81a869394903b0c4ae24ff3b20"
+  },
+  "mac_intel": {
+   "fichier": "jeu_mac_intel.zip",
+   "taille": 21852812,
+   "sha256": "fa4f3654c9c09e86e6a34d99dc872a5333fc922f0067f13040fd2832e4273a5d"
+  },
+  "linux": {
+   "fichier": "jeu_linux.zip",
+   "taille": 23070289,
+   "sha256": "116ebbb60ac91731c6a4dfca1b49d00a1e4e7f4f164334668acdf80026448283"
+  }
+ }
 }
