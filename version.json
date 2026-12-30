@@ -1,12 +1,16 @@
 {
  "versions": [
   {
-   "version": "1.56",
-   "code": "1.56",
-   "notes": "le créatif et la",
+   "version": "1.57",
+   "code": "1.57",
+   "notes": "correction de bug",
    "fichier": "Voxelia.zip",
-   "taille": 27772637,
-   "sha256": "a5f999dd745700e21413e60e8e4c7af96d16e90b193fae52dfc24c74177415ac"
+   "taille": 27081188,
+   "sha256": "a0e51d38c868d08f28a87c4684673ec326e43ab0355dcc25d29d6f6653c827a5"
+  },
+  {
+   "version": "1.56",
+   "notes": "le créatif et la"
   },
   {
    "version": "1.55",
@@ -166,21 +170,21 @@
   }
  ],
  "autres": {
-  "code": "1.56",
+  "code": "1.57",
   "mac_arm": {
    "fichier": "jeu_mac_arm.zip",
-   "taille": 22902514,
-   "sha256": "744523dc2213ec34bab81acc3372e20ec241254a99b9f0e3ba13cccd73c8b9af"
+   "taille": 22045047,
+   "sha256": "7b9c856479af27b0bd384b0331fb4bef06cf8ebcaa4d5c9363c0b2667daff38b"
   },
   "mac_intel": {
    "fichier": "jeu_mac_intel.zip",
-   "taille": 24069068,
-   "sha256": "4683fcc4dd123571a7a3eb9c58f3d6edc438dc8982f85ce962672507911f5dab"
+   "taille": 23240026,
+   "sha256": "fc3761d7f1b34109240965979c364e80510a071e3c6230e7e2167dc11e33ae2c"
   },
   "linux": {
    "fichier": "jeu_linux.zip",
-   "taille": 25158060,
-   "sha256": "08a7a86acfe241c18f8db9ddb40b254524c1503cb2102affd972f232f5b21e7d"
+   "taille": 25185537,
+   "sha256": "458a11f3c5767a27a867a584cb5db522fcc9de5a0fa1dc8fc654206fe53fa09e"
   }
  }
 }
