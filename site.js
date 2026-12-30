@@ -1,7 +1,7 @@
 'use strict';
 // Le contenu des pages est dans contenu.json. Ce fichier le dessine. Le panneau admin (admin.html) modifie contenu.json.
 const APERCU=new URLSearchParams(location.search).has('apercu')&&parent!==window;
-let SITE=null,VERSIONS=[],MEDIAS={},MODS=null;const lit=f=>fetch(f+'?t='+Date.now()).then(r=>{if(!r.ok)throw Error(r.status);return r.json()});
+let SITE=null,VERSIONS=[],AUTRES=null,MEDIAS={},MODS=null;const lit=f=>fetch(f+'?t='+Date.now()).then(r=>{if(!r.ok)throw Error(r.status);return r.json()});
 const el=(n,a={},...e)=>{const x=document.createElement(n);for(const[k,v]of Object.entries(a)){if(v==null||v===false)continue;if(k==='class')x.className=v;else if(k.startsWith('on'))x.addEventListener(k.slice(2),v);else x.setAttribute(k,v===true?'':v)}x.append(...e.flat().filter(y=>y!=null&&y!==''));return x};
 /** Adresse d'un lien : une autre page du site (#nom), un site https ou un mail. Tout le reste est refuse. */
 function lien(u){u=String(u||'').trim();if(!u)return null;if(u[0]==='#')return '?p='+encodeURIComponent(u.slice(1));if(/^(https:\/\/|mailto:)/i.test(u))return u;if(/^[\w.-]+\.(zip|exe|pdf|png|jpe?g|webp|gif|mp4|webm)$/i.test(u)||/^(medias|images)\/[\w./-]+$/i.test(u))return u;return null}
@@ -18,10 +18,13 @@ function video(s){
   const u=media(s);return u?el('video',{src:u,controls:true,preload:'metadata',playsinline:true}):APERCU?el('div',{class:'vide'},'Choisis une vidéo, ou colle un lien YouTube'):null;
 }
 const h2=t=>t?el('h2',{},t):null;
-function bouton(t,l){const h=lien(l);return t&&(h||APERCU)?el('a',{class:'bouton',href:h||'#',...(/\.(exe|zip)$/i.test(h||'')?{download:true}:{}),...(/^https/.test(h||'')?{target:'_blank',rel:'noopener'}:{})},t):null}
+// le bouton de telechargement donne le lanceur qui va avec l'ordinateur du visiteur
+const TEL=[['Windows','Voxelia_Lanceur.exe'],['Mac','Voxelia_Mac.zip'],['Linux','Voxelia_Linux.tar.gz']],ICI=(()=>{const u=navigator.userAgent;return /Android|iPhone|iPad|CrOS/.test(u)?'':/Mac OS X/.test(u)?'Mac':/Linux/.test(u)?'Linux':'Windows'})();
+const tel=h=>AUTRES&&/^(Voxelia_Lanceur\.exe|Voxelia\.zip)$/i.test(h||'')?(TEL.find(t=>t[0]===ICI)||[0,h])[ICI==='Windows'?2:1]||h:h;
+function bouton(t,l){const h=tel(lien(l));return t&&(h||APERCU)?el('a',{class:'bouton',href:h||'#',...(/\.(exe|zip|gz)$/i.test(h||'')?{download:true}:{}),...(/^https/.test(h||'')?{target:'_blank',rel:'noopener'}:{})},t):null}
 const BLOCS={
   entete(b){const p=b.taille==='petite',s=el('header',{class:'entete'+(p?' petite':'')}),c=el('canvas',{'aria-hidden':'true'}),d=VERSIONS.find(v=>v.fichier);
-    s.append(c,el('div',{class:'avant'},b.logo?el('h1',{},el('img',{class:'logo',src:'images/logo.png',alt:SITE.nom})):b.titre?el('h1',{},b.titre):null,b.texte?el('p',{},b.texte):null,bouton(b.bouton,b.lien),b.version&&d?el('p',{class:'infos',role:'status'},`Version ${d.version}, gratuit, pour Windows`):null));
+    s.append(c,el('div',{class:'avant'},b.logo?el('h1',{},el('img',{class:'logo',src:'images/logo.png',alt:SITE.nom})):b.titre?el('h1',{},b.titre):null,b.texte?el('p',{},b.texte):null,bouton(b.bouton,b.lien),b.version&&d?el('p',{class:'infos',role:'status'},`Version ${d.version}, gratuit, pour `,AUTRES?TEL.flatMap(([n,f],i)=>[i?i===2?' et ':', ':'',el('a',{href:f,download:true,style:'color:inherit'},n)]):'Windows'):null));
     requestAnimationFrame(()=>decor(c,s,b.decor==='nuit',!p));return s},
   texte:b=>el('section',{class:'bloc'},el('div',{class:'texte'+(b.cote==='milieu'?' milieu':'')},h2(b.titre),riche(b.texte))),
   image:b=>el('section',{class:'bloc'},h2(b.titre),el('figure',{class:'media '+(b.taille||'grande')},im(b.src,b.alt),b.legende?el('figcaption',{},b.legende):null)),
@@ -78,5 +81,5 @@ if(APERCU){
   addEventListener('click',e=>{if(e.target.closest('#menu'))return;e.preventDefault();const n=e.target.closest('[data-i]');if(n)parent.postMessage({bloc:+n.dataset.i},location.origin)},true);
   parent.postMessage({pret:1},location.origin);
 }else{
-  Promise.all([lit('contenu.json'),lit('version.json').catch(()=>({versions:[]}))]).then(([s,v])=>{SITE=s;VERSIONS=v.versions;const va=()=>dessine(new URLSearchParams(location.search).get('p'));va();addEventListener('popstate',va)}).catch(()=>{document.getElementById('page').textContent='Le site ne se charge pas pour le moment. Réessaie dans une minute.'});
+  Promise.all([lit('contenu.json'),lit('version.json').catch(()=>({versions:[]}))]).then(([s,v])=>{SITE=s;VERSIONS=v.versions;const d=VERSIONS.find(x=>x.fichier);AUTRES=v.autres&&d&&d.code===v.autres.code?v.autres:null;const va=()=>dessine(new URLSearchParams(location.search).get('p'));va();addEventListener('popstate',va)}).catch(()=>{document.getElementById('page').textContent='Le site ne se charge pas pour le moment. Réessaie dans une minute.'});
 }
