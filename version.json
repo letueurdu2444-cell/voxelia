@@ -1,12 +1,16 @@
 {
  "versions": [
   {
-   "version": "1.55",
-   "code": "1.55",
-   "notes": "Consomme des personnages et compétence",
+   "version": "1.56",
+   "code": "1.56",
+   "notes": "le créatif et la",
    "fichier": "Voxelia.zip",
-   "taille": 25373708,
-   "sha256": "72eba63b627e80e78e179fe1e41155b246fd7888eab0243c4ec474d5a31c79c1"
+   "taille": 27772637,
+   "sha256": "a5f999dd745700e21413e60e8e4c7af96d16e90b193fae52dfc24c74177415ac"
+  },
+  {
+   "version": "1.55",
+   "notes": "Consomme des personnages et compétence"
   },
   {
    "version": "1.54",
@@ -162,21 +166,21 @@
   }
  ],
  "autres": {
-  "code": "1.55",
+  "code": "1.56",
   "mac_arm": {
    "fichier": "jeu_mac_arm.zip",
-   "taille": 21122992,
-   "sha256": "33f194c347bd387344c7c213ba3a3bd59d13fc11177184e8b7f9212c00bfaa85"
+   "taille": 22902514,
+   "sha256": "744523dc2213ec34bab81acc3372e20ec241254a99b9f0e3ba13cccd73c8b9af"
   },
   "mac_intel": {
    "fichier": "jeu_mac_intel.zip",
-   "taille": 22306289,
-   "sha256": "27fe3c5988da95b3e10213db7a3d93dccb3fe71ffdf2a50f42345211cf92a2ea"
+   "taille": 24069068,
+   "sha256": "4683fcc4dd123571a7a3eb9c58f3d6edc438dc8982f85ce962672507911f5dab"
   },
   "linux": {
    "fichier": "jeu_linux.zip",
-   "taille": 23656050,
-   "sha256": "b0fd3c1a52ddcf416fd0329a7daf1296ddd17e44312d59d215ce351d80c0befa"
+   "taille": 25158060,
+   "sha256": "08a7a86acfe241c18f8db9ddb40b254524c1503cb2102affd972f232f5b21e7d"
   }
  }
 }
