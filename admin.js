@@ -60,7 +60,7 @@ const nbChange=()=>(JSON.stringify(S)!==JSON.stringify(publie)?1:0)+attente.size
 const page=()=>S.pages.find(p=>p.id===pageId)||S.pages[0];
 function maj(){ // apercu et etat, sans refaire le formulaire
   const n=nbChange(),e=$('#etat');if(e)e.textContent=n?'Des changements ne sont pas encore publiés':'Tout est publié';if($('#pub'))$('#pub').disabled=!n;if($('#an'))$('#an').disabled=!passe.length;if($('#re'))$('#re').disabled=!futur.length;
-  const f=$('#droite iframe');if(f?.pret)f.contentWindow.postMessage({site:S,versions:V,mods:MOD.catalogue,medias:Object.fromEntries(fichiers.filter(x=>x.path.startsWith('medias/')).map(x=>[x.path,montrable(x.path)]).concat([...attente].map(([k,v])=>[k,v.url]))),page:page().id,bloc},location.origin);
+  const f=$('#droite iframe');if(f?.pret)f.contentWindow.postMessage({site:S,versions:V,autres:AU&&AU.code===V.find(x=>x.fichier)?.code?AU:null,mods:MOD.catalogue,medias:Object.fromEntries(fichiers.filter(x=>x.path.startsWith('medias/')).map(x=>[x.path,montrable(x.path)]).concat([...attente].map(([k,v])=>[k,v.url]))),page:page().id,bloc},location.origin);
 }
 
 // ------------------------------------------------------------ description des blocs

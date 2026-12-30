@@ -18,13 +18,34 @@ function video(s){
   const u=media(s);return u?el('video',{src:u,controls:true,preload:'metadata',playsinline:true}):APERCU?el('div',{class:'vide'},'Choisis une vidéo, ou colle un lien YouTube'):null;
 }
 const h2=t=>t?el('h2',{},t):null;
-// le bouton de telechargement donne le lanceur qui va avec l'ordinateur du visiteur
-const TEL=[['Windows','Voxelia_Lanceur.exe'],['Mac','Voxelia_Mac.zip'],['Linux','Voxelia_Linux.tar.gz']],ICI=(()=>{const u=navigator.userAgent;return /Android|iPhone|iPad|CrOS/.test(u)?'':/Mac OS X/.test(u)?'Mac':/Linux/.test(u)?'Linux':'Windows'})();
-const tel=h=>AUTRES&&/^(Voxelia_Lanceur\.exe|Voxelia\.zip)$/i.test(h||'')?(TEL.find(t=>t[0]===ICI)||[0,h])[ICI==='Windows'?2:1]||h:h;
-function bouton(t,l){const h=tel(lien(l));return t&&(h||APERCU)?el('a',{class:'bouton',href:h||'#',...(/\.(exe|zip|gz)$/i.test(h||'')?{download:true}:{}),...(/^https/.test(h||'')?{target:'_blank',rel:'noopener'}:{})},t):null}
+// Telecharger ouvre une fenetre ou le joueur choisit son ordinateur. Celui qu'on reconnait est marque « Ton ordinateur ».
+const TEL=[['Windows','Voxelia_Lanceur.exe','Windows 10 ou 11'],['Mac','Voxelia_Mac.zip','macOS 11 ou plus récent'],['Linux','Voxelia_Linux.tar.gz','']],ICI=(()=>{const u=navigator.userAgent;return /Android|iPhone|iPad|CrOS/.test(u)||/Mac OS X/.test(u)&&navigator.maxTouchPoints>1?'':/Mac OS X/.test(u)?'Mac':/Linux/.test(u)?'Linux':'Windows'})();
+const LANCEUR=/^(\.\/)?(Voxelia_Lanceur\.exe|Voxelia\.zip)$/i,SUITE={
+  Windows:['Ouvre **Voxelia_Lanceur.exe** dans tes téléchargements.','Crée ton profil.','Clique sur **Installer**.'],
+  Mac:['Ouvre **Voxelia_Mac.zip**, puis glisse **Voxelia** dans tes Applications.','Ouvre Voxelia. La première fois, le Mac le bloque, car le jeu n\'est pas passé par Apple.','Va dans **Réglages Système**, puis **Confidentialité et sécurité**. Tout en bas, clique sur **Ouvrir quand même**.','Crée ton profil, puis clique sur **Installer**.'],
+  Linux:['Ouvre **Voxelia_Linux.tar.gz** et sors le dossier.','Lance **Voxelia_Lanceur** et crée ton profil.','Clique sur **Installer**.']};
+/** Petits dessins en pixels : un ordinateur de bureau et un portable. */
+const PIX={b:'#0c0e2a',g:'#8f9ad8',f:'#5b67ad',c:'#7fd4ff',v:'#6cc84a',w:'#fff',j:'#ffcf52'},DESSINS={
+  Windows:['.bbbbbbbbbbbbbb.','.bggggggggggggb.','.bgccccccccccgb.','.bgcwwcccccjcgb.','.bgccccccccccgb.','.bgcccccvccccgb.','.bgccvvvvvvccgb.','.bgvvvvvvvvvvgb.','.bggggggggggggb.','.bbbbbbbbbbbbbb.','......bffb......','....bbbffbbb....','....bffffffb....','....bbbbbbbb....'],
+  Mac:['................','..bbbbbbbbbbbb..','..bggggggggggb..','..bgccccccccgb..','..bgcwwcccjcgb..','..bgccccccccgb..','..bgccccvcccgb..','..bgcvvvvvvcgb..','..bgvvvvvvvvgb..','..bggggggggggb..','.bbbbbbbbbbbbbb.','bggggggffggggggb','bffffffffffffffb','bbbbbbbbbbbbbbbb']};
+function dessinPC(n){const N='http://www.w3.org/2000/svg',s=document.createElementNS(N,'svg');s.setAttribute('viewBox','0 0 16 14');s.setAttribute('shape-rendering','crispEdges');s.setAttribute('aria-hidden','true');DESSINS[n].forEach((l,y)=>[...l].forEach((c,x)=>{if(!PIX[c])return;const r=document.createElementNS(N,'rect');for(const[k,v]of Object.entries({x,y,width:1,height:1,fill:PIX[c]}))r.setAttribute(k,v);s.append(r)}));return s}
+function choixPC(){
+  if(document.querySelector('dialog.choix'))return;
+  const d=el('dialog',{class:'aide choix','aria-labelledby':'choix-t',onclose:()=>d.remove(),onclick:e=>{if(e.target===d)d.close()}}),ferme=()=>el('button',{type:'button',class:'fermer','aria-label':'Fermer',onclick:()=>d.close()},'×');
+  const pris=([n,f])=>{const t=el('h3',{id:'choix-t',tabindex:'-1'},'Et maintenant ?');d.replaceChildren(ferme(),t,el('p',{},`Le lanceur pour ${n} se télécharge.`),el('ol',{},SUITE[n].map(x=>el('li',{},riche(x)))),el('p',{class:'petit'},'Rien ne se passe ? ',el('a',{href:f,download:true},'Télécharger encore'),' ou ',el('a',{href:'#',onclick:e=>{e.preventDefault();choix()}},'choisir un autre ordinateur'),'.'));t.focus()};
+  const lienTel=(t,a,...e)=>el('a',{href:t[1],download:true,onclick:()=>setTimeout(()=>pris(t),150),...a},...e);
+  const choix=()=>d.replaceChildren(ferme(),el('h3',{id:'choix-t'},'Tu joues sur quel ordinateur ?'),
+    ICI?'':el('p',{},'Voxelia se joue sur un ordinateur, pas sur un téléphone ou une tablette.'),
+    el('div',{class:'ordis'},TEL.slice(0,2).map(t=>{const ok=t[0]==='Windows'||AUTRES,c=[dessinPC(t[0]),el('strong',{},t[0]),el('span',{class:'petit'},ok?t[2]:'Bientôt disponible'),ICI===t[0]?el('span',{class:'moi'},'Ton ordinateur'):null].filter(Boolean);return ok?lienTel(t,{class:'ordi'+(ICI===t[0]?' ici':'')},...c):el('div',{class:'ordi non'},...c)})),
+    AUTRES?el('p',{class:'petit'},'Tu es sur Linux ? ',lienTel(TEL[2],{},'Prends la version Linux'),'.'):'');
+  choix();document.body.append(d);d.showModal();
+}
+// tous les liens du site vers le lanceur ouvrent le choix (boutons, cartes et textes)
+if(!APERCU)addEventListener('click',e=>{const a=e.target.closest?.('a[href]');if(!a||a.closest('dialog.choix')||e.ctrlKey||e.metaKey||e.shiftKey||!LANCEUR.test(a.getAttribute('href')))return;e.preventDefault();choixPC()});
+function bouton(t,l){const h=lien(l);return t&&(h||APERCU)?el('a',{class:'bouton',href:h||'#',...(/\.(exe|zip|gz)$/i.test(h||'')?{download:true}:{}),...(/^https/.test(h||'')?{target:'_blank',rel:'noopener'}:{})},t):null}
 const BLOCS={
   entete(b){const p=b.taille==='petite',s=el('header',{class:'entete'+(p?' petite':'')}),c=el('canvas',{'aria-hidden':'true'}),d=VERSIONS.find(v=>v.fichier);
-    s.append(c,el('div',{class:'avant'},b.logo?el('h1',{},el('img',{class:'logo',src:'images/logo.png',alt:SITE.nom})):b.titre?el('h1',{},b.titre):null,b.texte?el('p',{},b.texte):null,bouton(b.bouton,b.lien),b.version&&d?el('p',{class:'infos',role:'status'},`Version ${d.version}, gratuit, pour `,AUTRES?TEL.flatMap(([n,f],i)=>[i?i===2?' et ':', ':'',el('a',{href:f,download:true,style:'color:inherit'},n)]):'Windows'):null));
+    s.append(c,el('div',{class:'avant'},b.logo?el('h1',{},el('img',{class:'logo',src:'images/logo.png',alt:SITE.nom})):b.titre?el('h1',{},b.titre):null,b.texte?el('p',{},b.texte):null,bouton(b.bouton,b.lien),b.version&&d?el('p',{class:'infos',role:'status'},`Version ${d.version}, gratuit, pour ${AUTRES?'Windows, Mac et Linux':'Windows'}`):null));
     requestAnimationFrame(()=>decor(c,s,b.decor==='nuit',!p));return s},
   texte:b=>el('section',{class:'bloc'},el('div',{class:'texte'+(b.cote==='milieu'?' milieu':'')},h2(b.titre),riche(b.texte))),
   image:b=>el('section',{class:'bloc'},h2(b.titre),el('figure',{class:'media '+(b.taille||'grande')},im(b.src,b.alt),b.legende?el('figcaption',{},b.legende):null)),
@@ -77,7 +98,7 @@ async function decor(cv,boite,nuit,heros){
 // ---------- depart
 if(APERCU){
   document.body.classList.add('apercu');let choisi=-1;const montre=()=>document.querySelectorAll('[data-i]').forEach(n=>n.classList.toggle('choisi',+n.dataset.i===choisi));
-  addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==parent||!e.data?.site)return;const y=scrollY,meme=page===e.data.page;SITE=e.data.site;VERSIONS=e.data.versions;MEDIAS=e.data.medias;MODS=e.data.mods||[];dessine(e.data.page);if(choisi!==e.data.bloc){choisi=e.data.bloc;montre();const n=document.querySelector(`[data-i="${choisi}"]`);if(n){const r=n.getBoundingClientRect();scrollTo({top:Math.max(0,scrollY+r.top-Math.max(70,(innerHeight-r.height)/2)),behavior:'instant'})}}else{montre();if(meme)scrollTo({top:y,behavior:'instant'})}});
+  addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==parent||!e.data?.site)return;const y=scrollY,meme=page===e.data.page;SITE=e.data.site;VERSIONS=e.data.versions;MEDIAS=e.data.medias;AUTRES=e.data.autres||null;MODS=e.data.mods||[];dessine(e.data.page);if(choisi!==e.data.bloc){choisi=e.data.bloc;montre();const n=document.querySelector(`[data-i="${choisi}"]`);if(n){const r=n.getBoundingClientRect();scrollTo({top:Math.max(0,scrollY+r.top-Math.max(70,(innerHeight-r.height)/2)),behavior:'instant'})}}else{montre();if(meme)scrollTo({top:y,behavior:'instant'})}});
   addEventListener('click',e=>{if(e.target.closest('#menu'))return;e.preventDefault();const n=e.target.closest('[data-i]');if(n)parent.postMessage({bloc:+n.dataset.i},location.origin)},true);
   parent.postMessage({pret:1},location.origin);
 }else{
