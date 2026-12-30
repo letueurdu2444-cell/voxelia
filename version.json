@@ -1,12 +1,16 @@
 {
  "versions": [
   {
-   "version": "1.57",
-   "code": "1.57",
-   "notes": "correction de bug",
+   "version": "1.58",
+   "code": "1.58",
+   "notes": "Machine et Usine de Automatisations PR1",
    "fichier": "Voxelia.zip",
-   "taille": 27081188,
-   "sha256": "a0e51d38c868d08f28a87c4684673ec326e43ab0355dcc25d29d6f6653c827a5"
+   "taille": 27379496,
+   "sha256": "04825aca2c7f9ec8d287e79d41f3aa69b352090771a52cf36bbcb6759d28806b"
+  },
+  {
+   "version": "1.57",
+   "notes": "correction de bug"
   },
   {
    "version": "1.56",
@@ -170,21 +174,21 @@
   }
  ],
  "autres": {
-  "code": "1.57",
+  "code": "1.58",
   "mac_arm": {
    "fichier": "jeu_mac_arm.zip",
-   "taille": 22045047,
-   "sha256": "7b9c856479af27b0bd384b0331fb4bef06cf8ebcaa4d5c9363c0b2667daff38b"
+   "taille": 22477122,
+   "sha256": "c59f948e4b77fe5194e19b451ed7971dbd8a12ee836e64ddcc6dba05acff2ee6"
   },
   "mac_intel": {
    "fichier": "jeu_mac_intel.zip",
-   "taille": 23240026,
-   "sha256": "fc3761d7f1b34109240965979c364e80510a071e3c6230e7e2167dc11e33ae2c"
+   "taille": 23673690,
+   "sha256": "4e43556e98a42bc3166daad809def1403eddc4e19203ea981d6b4a1ffcef6b9b"
   },
   "linux": {
    "fichier": "jeu_linux.zip",
-   "taille": 25185537,
-   "sha256": "458a11f3c5767a27a867a584cb5db522fcc9de5a0fa1dc8fc654206fe53fa09e"
+   "taille": 24913772,
+   "sha256": "056ac6f086231e7d5939da7f40804eb2e1a669368229a8216dc84dfd110bb795"
   }
  }
 }
