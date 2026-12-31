@@ -1,0 +1,28 @@
+{
+ "mods": [
+  {
+   "id": "mod_d_exemple",
+   "cle": "c9b2acc50800270398a7c9473b7f52af",
+   "proprio": "00ac1ce77b38b74bfc7b4d3202a3966e2d0c3ee405db6599cea657057524edbb",
+   "nom": "Mod d'exemple",
+   "auteur": "Toi",
+   "version": "1.0",
+   "description": "Un bloc, un monstre, une arme et un script. Copie ce dossier pour créer ton mod !",
+   "image": "mods/mod_d_exemple-547a781915.jpg",
+   "fichier": "mods/mod_d_exemple-547a781915.zip",
+   "taille": 11964,
+   "sha256": "547a7819151564bfdef9b3eef5d7c456fbc5ed7ce62bffafd6f8fbc6544cff0b",
+   "empreinte": "6a044ed0684ea27ea8fabd3f9648c21d97d398d98303398daf0957048acbcde4",
+   "date": "2026-12-31T09:18:45",
+   "contenu": {
+    "blocs": 1,
+    "outils": 2,
+    "recettes": 2,
+    "monstres": 3,
+    "modeles": 2
+   },
+   "script": true,
+   "anciennes": []
+  }
+ ]
+}
